@@ -5,7 +5,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import { styles } from "../styles/sharedstyles";
+import { styles } from "../../styles/sharedstyles";
 
 export default function ResourcePage() {
   const router = useRouter();
