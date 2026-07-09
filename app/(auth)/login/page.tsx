@@ -154,6 +154,10 @@ export default function LoginPage() {
           fontWeight: 600,
         }}
       >
+        <p style={{ margin: 0 }}>
+          <Link href="/reset-password" style={{ color: "white", fontWeight: 700 }}>
+          Forgot your password?
+          </Link></p>
         {t('login.noAccount')}
         <Link
           href="/register"

@@ -18,7 +18,7 @@ import {
   deleteDoc,
 } from "firebase/firestore";
 import Image from "next/image";
-import { styles } from "@/app/styles/sharedstyles";
+import { styles } from "@/styles/sharedstyles";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 
