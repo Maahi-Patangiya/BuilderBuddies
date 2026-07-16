@@ -6,6 +6,8 @@ import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { styles } from "../../styles/sharedstyles";
+import { useEffect, useState } from "react";
+
 
 export default function ResourcePage() {
   const router = useRouter();
@@ -13,6 +15,14 @@ export default function ResourcePage() {
   const legalRef = useRef<HTMLDivElement>(null);
   const medicalRef = useRef<HTMLDivElement>(null);
   const socialRef = useRef<HTMLDivElement>(null);
+  const [programmes, setProgrammes] = useState([]);
+
+  useEffect(() => {
+    fetch("http://127.0.0.1:8000/scrape")
+      .then((res) => res.json())
+      .then((data) => setProgrammes(data))
+      .catch(console.error);
+  }, []);
   
   return(
   <div
@@ -417,7 +427,83 @@ export default function ResourcePage() {
     </p>
   </div>
 
-</div>
+  </div>
+    <div
+      style={{
+        maxWidth: "1200px",
+        margin: "60px auto",
+        padding: "0 24px",
+      }}
+    >
+      <h2
+        style={{
+          fontSize: "32px",
+          fontWeight: 700,
+          marginBottom: "24px",
+          color: "#1A56DB",
+        }}
+      >
+        Latest Community Programmes
+      </h2>
+
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+          gap: "24px",
+        }}
+      >
+        {programmes.map((programme: any, index) => (
+          <div
+            key={index}
+            style={{
+              background: "white",
+              borderRadius: "16px",
+              overflow: "hidden",
+              boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+            }}
+          >
+            <img
+              src={programme.image}
+              alt={programme.title}
+              style={{
+                width: "100%",
+                height: "220px",
+                objectFit: "cover",
+              }}
+            />
+
+            <div style={{ padding: "20px" }}>
+              <h3>{programme.title}</h3>
+
+              <p
+                style={{
+                  color: "#555",
+                  marginTop: "12px",
+                  lineHeight: "1.6",
+                }}
+              >
+                {programme.description}
+              </p>
+
+              <a
+                href={programme.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: "inline-block",
+                  marginTop: "18px",
+                  color: "#1A56DB",
+                  fontWeight: 600,
+                }}
+              >
+                Learn more →
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
+  </div>
   );
 }
