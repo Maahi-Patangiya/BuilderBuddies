@@ -30,4 +30,8 @@ body {
   a:hover {
     color: #1d4ed8;
   }
+
+  .clinic-input::placeholder {
+    color: #9CA3AF;
+  }
 }
