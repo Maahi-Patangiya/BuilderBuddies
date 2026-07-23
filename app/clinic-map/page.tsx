@@ -33,7 +33,12 @@ interface Clinic {
   lng: number;
   phone: string;
   openingHours: string;
-  website: string;
+  links?: {
+    website?: string;
+    appointment?: string;
+    googleMaps?: string;
+    whatsapp?: string;
+  };
   distance?: number;
 }
 
@@ -51,6 +56,23 @@ interface PlaceSuggestion {
     text: { text: string };
   };
 }
+
+const InputStyle = {
+  padding: "10px 14px",
+  borderRadius: "8px",
+  border: "2px solid #E5E7EB",
+  fontSize: "14px",
+  outline: "none",
+  };
+const primaryButton = {
+  backgroundColor:"#1A56DB",
+  color:"white",
+  padding:"10px",
+  borderRadius:"8px",
+  border:"none",
+  fontWeight:700,
+  cursor:"pointer"
+  }
 
 function getDistanceKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
   const R = 6371;
@@ -132,16 +154,7 @@ function PlacesAutocompleteInput({
           setInputValue(e.target.value);
           fetchSuggestions(e.target.value);
         }}
-        style={{
-          width: "100%",
-          padding: "10px 14px",
-          borderRadius: "8px",
-          border: "2px solid #E5E7EB",
-          fontSize: "14px",
-          outline: "none",
-          boxSizing: "border-box",
-          ...inputStyle,
-        }}
+        style={inputStyle}
       />
       {suggestions.length > 0 && (
         <div style={{
@@ -203,13 +216,17 @@ function MapContent({
   setActiveTab,
   setMapCenter,
 }: any) {
+
+function MapController({ center }: { center: {lat:number; lng:number} }) {
   const map = useMap();
 
   useEffect(() => {
-    if (map && mapCenter) {
-      map.panTo(mapCenter);
-    }
-  }, [map, mapCenter]);
+    if (!map) return;
+    map.panTo(center);
+  }, [center, map]);
+
+  return null;
+}
 
   const handleMapClick = useCallback((e: MapMouseEvent) => {
     if (!e.detail.latLng) return;
@@ -256,7 +273,7 @@ function MapContent({
   }
 
   const sidebarContent = (
-    <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
+    <div style={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 0, overflow: "hidden" }}>
       {/* Tabs */}
       <div style={{ display: "flex", borderBottom: "2px solid #EEF2FF", flexShrink: 0 }}>
         {([
@@ -286,7 +303,7 @@ function MapContent({
 
       {/* ── Clinics tab ── */}
       {activeTab === "clinics" && (
-        <div style={{ flex: 1, overflowY: "auto", padding: "12px" }}>
+        <div style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: "12px" }}>
           {clinics.length === 0 && (
             <p style={{ color: "#999", fontSize: "13px", textAlign: "center", marginTop: "24px" }}>
               No clinics found.
@@ -332,7 +349,7 @@ function MapContent({
 
       {/* ── My Places tab ── */}
       {activeTab === "saved" && (
-        <div style={{ flex: 1, overflowY: "auto", padding: "12px" }}>
+        <div style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: "12px" }}>
 
           {/* Search by address */}
           <div style={{
@@ -360,11 +377,7 @@ function MapContent({
                   value={searchLabel}
                   onChange={(e) => setSearchLabel(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleSaveSearchedLocation()}
-                  style={{
-                    width: "100%", padding: "8px 12px", borderRadius: "8px",
-                    border: "2px solid #E5E7EB", fontSize: "13px",
-                    outline: "none", boxSizing: "border-box", marginBottom: "8px",
-                  }}
+                  style={InputStyle}
                 />
                 <div style={{ display: "flex", gap: "8px" }}>
                   <button onClick={handleSaveSearchedLocation} style={{
@@ -446,7 +459,7 @@ function MapContent({
 
       {/* ── Admin Manage tab ── */}
       {activeTab === "manage" && isAdmin && (
-        <div style={{ flex: 1, overflowY: "auto", padding: "12px" }}>
+        <div style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: "12px" }}>
           <p style={{ fontWeight: 800, fontSize: "15px", color: "#1a1a1a", marginBottom: "12px" }}>
             Add New Clinic
           </p>
@@ -463,10 +476,7 @@ function MapContent({
               className="clinic-input"
               value={clinicForm.name}
               onChange={(e) => setClinicForm((p: typeof clinicForm) => ({ ...p, name: e.target.value }))}
-              style={{
-                padding: "10px 14px", borderRadius: "8px",
-                border: "2px solid #E5E7EB", fontSize: "14px", outline: "none",
-              }}
+              style={InputStyle}
             />
 
             <PlacesAutocompleteInput
@@ -487,10 +497,7 @@ function MapContent({
               className="clinic-input"
               value={clinicForm.phone}
               onChange={(e) => setClinicForm((p: typeof clinicForm) => ({ ...p, phone: e.target.value }))}
-              style={{
-                padding: "10px 14px", borderRadius: "8px",
-                border: "2px solid #E5E7EB", fontSize: "14px", outline: "none",
-              }}
+              style={InputStyle}
             />
 
             <input
@@ -499,10 +506,7 @@ function MapContent({
               className="clinic-input"
               value={clinicForm.openingHours}
               onChange={(e) => setClinicForm((p: typeof clinicForm) => ({ ...p, openingHours: e.target.value }))}
-              style={{
-                padding: "10px 14px", borderRadius: "8px",
-                border: "2px solid #E5E7EB", fontSize: "14px", outline: "none",
-              }}
+              style={InputStyle}
             />
 
             <input
@@ -511,10 +515,7 @@ function MapContent({
               className="clinic-input"
               value={clinicForm.website}
               onChange={(e) => setClinicForm((p: typeof clinicForm) => ({ ...p, website: e.target.value }))}
-              style={{
-                padding: "10px 14px", borderRadius: "8px",
-                border: "2px solid #E5E7EB", fontSize: "14px", outline: "none",
-              }}
+              style={InputStyle}
             />
 
             {clinicFormError && (
@@ -523,11 +524,7 @@ function MapContent({
               </p>
             )}
 
-            <button onClick={handleSubmitClinic} style={{
-              padding: "12px", backgroundColor: "#1A56DB", color: "white",
-              border: "none", borderRadius: "8px", fontWeight: 700,
-              fontSize: "14px", cursor: "pointer",
-            }}>
+            <button onClick={handleSubmitClinic} style={primaryButton}>
               Add Clinic
             </button>
           </div>
@@ -570,6 +567,8 @@ function MapContent({
         <div style={{
           width: isMobile ? "100%" : "320px",
           height: isMobile ? "60%" : "100%",
+          minHeight: 0, 
+          overflow: "hidden",
           backgroundColor: "#F8F9FF",
           borderRight: "1px solid #E5E7EB",
           display: "flex",
@@ -586,7 +585,7 @@ function MapContent({
       )}
 
       {/* Map */}
-      <div style={{ flex: 1, position: "relative" }}>
+      <div style={{ flex: 1, position: "relative", overflow: "hidden" }}>
         <Map
           defaultCenter={mapCenter}
           defaultZoom={13}
@@ -594,6 +593,7 @@ function MapContent({
           style={{ width: "100%", height: "100%" }}
           onClick={handleMapClick}
         >
+          <MapController center={mapCenter} />
           {userLocation && (
             <AdvancedMarker position={userLocation} title="Your location">
               <div style={{
@@ -646,19 +646,12 @@ function MapContent({
               value={pendingLabel}
               onChange={(e) => setPendingLabel(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSaveLocation(pendingPin.lat, pendingPin.lng, pendingLabel)}
-              style={{
-                padding: "10px 14px", borderRadius: "8px",
-                border: "2px solid #E5E7EB", fontSize: "14px", outline: "none",
-              }}
+              style={InputStyle}
             />
             <div style={{ display: "flex", gap: "8px" }}>
               <button
                 onClick={() => handleSaveLocation(pendingPin.lat, pendingPin.lng, pendingLabel)}
-                style={{
-                  flex: 1, padding: "10px", backgroundColor: "#1A56DB",
-                  color: "white", border: "none", borderRadius: "8px",
-                  fontWeight: 700, fontSize: "13px", cursor: "pointer",
-                }}
+                style={primaryButton}
               >
                 Save
               </button>
@@ -679,7 +672,7 @@ function MapContent({
         {/* Clinic info card */}
         {selectedClinic && !pendingPin && (
           <div style={{
-            position: "absolute", bottom: "24px", left: "50%", transform: "translateX(-50%)",
+            position: "absolute", bottom: isMobile ? "calc(60% + 24px)" : "24px", left: "50%", transform: "translateX(-50%)",
             backgroundColor: "white", borderRadius: "16px", padding: "20px 24px",
             boxShadow: "0 8px 24px rgba(0,0,0,0.15)", width: "90%", maxWidth: "400px", zIndex: 10,
           }}>
@@ -717,17 +710,48 @@ function MapContent({
                 🕐 {selectedClinic.openingHours}
               </p>
             )}
-            {selectedClinic.website && (
+            {selectedClinic.links?.website && (
               <a
-                href={selectedClinic.website} target="_blank" rel="noopener noreferrer"
+                href={selectedClinic.links.website}
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{
-                  display: "inline-block", marginTop: "10px", color: "white",
-                  backgroundColor: "#1A56DB", padding: "8px 20px", borderRadius: "8px",
-                  fontSize: "14px", fontWeight: 600, textDecoration: "none",
+                  display: "inline-block",
+                  marginTop: "10px",
+                  color: "white",
+                  backgroundColor: "#1A56DB",
+                  padding: "8px 20px",
+                  borderRadius: "8px",
+                  fontSize: "14px",
+                  fontWeight: 600,
+                  textDecoration: "none",
                 }}
               >
                 Visit Website
               </a>
+            )}        
+            {selectedClinic.links?.appointment && (
+              <>
+                <a
+                  href={selectedClinic.links.appointment}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "inline-block",
+                    marginTop: "10px",
+                    marginLeft: "8px",
+                    color: "white",
+                    backgroundColor: "#10B981",
+                    padding: "8px 20px",
+                    borderRadius: "8px",
+                    fontSize: "14px",
+                    fontWeight: 600,
+                    textDecoration: "none",
+                  }}
+                >
+                  Book Appointment
+                </a>
+              </>
             )}
           </div>
         )}
@@ -797,7 +821,7 @@ export default function ClinicMapPage() {
         lng: d.data().location.longitude,
         phone: d.data().phone || "",
         openingHours: d.data().openingHours || "",
-        website: d.data().website || "",
+        links: d.data().links || {},
       }));
       if (userLocation) {
         setClinics(raw.map((c) => ({
@@ -896,7 +920,7 @@ export default function ClinicMapPage() {
 
   return (
     <div style={{
-      minHeight: "100vh", backgroundColor: "#F5F5F5",
+      height: "100vh", overflow:"hidden", backgroundColor: "#F5F5F5",
       fontFamily: "'Segoe UI', Arial, sans-serif", display: "flex", flexDirection: "column",
     }}>
       {/* Header */}
@@ -928,11 +952,7 @@ export default function ClinicMapPage() {
           {isMobile && (
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              style={{
-                backgroundColor: "white", border: "none", borderRadius: "8px",
-                padding: "8px 12px", fontWeight: 700, fontSize: "13px",
-                color: "#1A56DB", cursor: "pointer",
-              }}
+              style={primaryButton}
             >
               {sidebarOpen ? "✕ Close" : "☰ List"}
             </button>
@@ -951,7 +971,7 @@ export default function ClinicMapPage() {
       )}
 
       {/* Sidebar + Map */}
-      <div style={{ display: "flex", flex: 1, position: "relative", height: "calc(100vh - 100px)" }}>
+      <div style={{ display: "flex", flex: 1, position: "relative", overflow: "hidden", minHeight: 0 }}>
         <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!}>
           <MapContent
             clinics={clinics}
