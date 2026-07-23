@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState, useCallback, useRef, JSXElementConstructor, Key, ReactElement, ReactNode, ReactPortal } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -62,6 +62,7 @@ const InputStyle = {
   borderRadius: "8px",
   border: "2px solid #E5E7EB",
   fontSize: "14px",
+  width: "100%", 
   outline: "none",
   };
 const primaryButton = {
@@ -215,6 +216,8 @@ function MapContent({
   activeTab,
   setActiveTab,
   setMapCenter,
+  setDistanceOrigin,
+  distanceOrigin
 }: any) {
 
 function MapController({ center }: { center: {lat:number; lng:number} }) {
@@ -258,6 +261,11 @@ function MapController({ center }: { center: {lat:number; lng:number} }) {
   // ── Saved location search state ──
   const [searchedLocation, setSearchedLocation] = useState<{ lat: number; lng: number; address: string } | null>(null);
   const [searchLabel, setSearchLabel] = useState("");
+  const [distanceSearch, setDistanceSearch] = useState<{
+  lat:number;
+  lng:number;
+  address:string;
+} | null>(null);
 
   function handleSavedPlaceSelect(lat: number, lng: number, address: string) {
     setSearchedLocation({ lat, lng, address });
@@ -303,7 +311,120 @@ function MapController({ center }: { center: {lat:number; lng:number} }) {
 
       {/* ── Clinics tab ── */}
       {activeTab === "clinics" && (
-        <div style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: "12px" }}>
+        <div style={{
+          flex: 1,
+          minHeight: 0,
+          overflowY: "auto",
+          padding:"12px"
+        }}>
+
+          <div style={{
+            backgroundColor:"white",
+            borderRadius:"12px",
+            padding:"14px",
+            marginBottom:"12px",
+            boxShadow:"0 2px 6px rgba(0,0,0,0.06)"
+          }}>
+
+            <p style={{
+              margin:"0 0 8px",
+              fontWeight:700,
+              fontSize:"13px"
+            }}>
+              📍 Measure distance from
+            </p>
+
+
+            {/* Current location */}
+            {userLocation && (
+              <button
+                onClick={() =>
+                  setDistanceOrigin({
+                    lat:userLocation.lat,
+                    lng:userLocation.lng,
+                    label:"Current location"
+                  })
+                }
+                style={{
+                  ...primaryButton,
+                  width:"100%",
+                  marginBottom:"8px"
+                }}
+              >
+                📍 Use Current Location
+              </button>
+            )}
+
+
+            {/* Saved locations */}
+            {savedLocations.length > 0 && (
+              <select
+                style={{
+                  ...InputStyle,
+                  marginBottom:"8px"
+                }}
+                value={distanceOrigin?.label || ""}
+                onChange={(e)=>{
+
+                  const loc = savedLocations.find(
+                    (x: { label: string; })=>x.label===e.target.value
+                  );
+
+                  if(loc){
+                    setDistanceOrigin({
+                      lat:loc.lat,
+                      lng:loc.lng,
+                      label:loc.label
+                    });
+                  }
+
+                }}
+              >
+                <option value="">
+                  📌 Choose saved location
+                </option>
+
+                {savedLocations.map((loc: { id: Key | null | undefined; label: string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | Iterable<ReactNode> | null | undefined; })=>(
+                  <option key={loc.id}>
+                    {loc.label}
+                  </option>
+                ))}
+              </select>
+            )}
+
+
+            {/* Search */}
+            <PlacesAutocompleteInput
+              placeholder="🔍 Search location..."
+              onPlaceSelect={(lat,lng,address)=>{
+
+                setDistanceOrigin({
+                  lat,
+                  lng,
+                  label:address
+                });
+
+                setMapCenter({
+                  lat,
+                  lng
+                });
+
+              }}
+              inputStyle={InputStyle}
+            />
+
+
+            {distanceOrigin && (
+              <p style={{
+                fontSize:"12px",
+                color:"#666",
+                margin:"8px 0 0"
+              }}>
+                Measuring from: <b>{distanceOrigin.label}</b>
+              </p>
+            )}
+
+          </div>
           {clinics.length === 0 && (
             <p style={{ color: "#999", fontSize: "13px", textAlign: "center", marginTop: "24px" }}>
               No clinics found.
@@ -483,6 +604,7 @@ function MapController({ center }: { center: {lat:number; lng:number} }) {
               placeholder="Search address *"
               onPlaceSelect={handleClinicPlaceSelect}
               className="clinic-input"
+              inputStyle={InputStyle}
             />
 
             {clinicForm.address && (
@@ -776,6 +898,11 @@ export default function ClinicMapPage() {
   const [activeTab, setActiveTab] = useState<string>("clinics");
   const [pendingPin, setPendingPin] = useState<{ lat: number; lng: number } | null>(null);
   const [pendingLabel, setPendingLabel] = useState("");
+  const [distanceOrigin, setDistanceOrigin] = useState<{
+    lat: number;
+    lng: number;
+    label: string;
+  } | null>(null);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
@@ -801,12 +928,26 @@ export default function ClinicMapPage() {
     }
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
-        setUserLocation({ lat: coords.latitude, lng: coords.longitude });
-        setMapCenter({ lat: coords.latitude, lng: coords.longitude });
+        const current = {
+          lat: coords.latitude,
+          lng: coords.longitude,
+          label: "Current location",
+        };
+
+        setUserLocation({
+          lat: coords.latitude,
+          lng: coords.longitude,
+        });
+
+        setDistanceOrigin(current);
+
+        setMapCenter({
+          lat: coords.latitude,
+          lng: coords.longitude,
+        });
       },
-      (err) => {
-        console.warn("Geolocation error:", err.message);
-        setLocationError("Location access denied. Showing all clinics.");
+      (error) => {
+        setLocationError(error.message);
       }
     );
   }, []);
@@ -823,17 +964,29 @@ export default function ClinicMapPage() {
         openingHours: d.data().openingHours || "",
         links: d.data().links || {},
       }));
-      if (userLocation) {
-        setClinics(raw.map((c) => ({
-          ...c,
-          distance: getDistanceKm(userLocation.lat, userLocation.lng, c.lat, c.lng),
-        })).sort((a, b) => a.distance! - b.distance!));
-      } else {
+      if(distanceOrigin){
+
+        setClinics(
+          raw
+            .map(c=>({
+              ...c,
+              distance:getDistanceKm(
+                distanceOrigin.lat,
+                distanceOrigin.lng,
+                c.lat,
+                c.lng
+              )
+            }))
+            .sort((a,b)=>a.distance!-b.distance!)
+        );
+
+      }
+      else {
         setClinics(raw);
       }
     });
     return () => unsubscribe();
-  }, [userLocation]);
+  }, [distanceOrigin]);
 
   useEffect(() => {
     if (!userId) return;
@@ -996,6 +1149,8 @@ export default function ClinicMapPage() {
             setSidebarOpen={setSidebarOpen}
             activeTab={activeTab}
             setActiveTab={setActiveTab}
+            distanceOrigin={distanceOrigin}
+            setDistanceOrigin={setDistanceOrigin}
           />
         </APIProvider>
       </div>
