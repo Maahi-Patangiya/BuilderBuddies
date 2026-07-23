@@ -91,7 +91,7 @@ export default function ResourcePage() {
         </div>
         <LanguageSwitcher />
       </div>    
-<div
+<div //resources.title
   style={{
     width: "100%",
     maxWidth: "1200px",
@@ -268,7 +268,8 @@ export default function ResourcePage() {
     </h3>
 
     <p>
-      It can be worrying if your salary is late, lower than expected, or if deductions are made without a clear explanation. In Singapore, employers are generally required to pay salaries at least once a month, and salary should usually be paid within 7 days after the end of the salary period. You should also receive an itemised payslip showing how your salary was calculated. If you believe your salary has been withheld unfairly, keep copies of your employment contract, salary slips, bank transfer records and any messages exchanged with your employer, as these may help support your case.</p>
+      {t("resources.salaryIssuesDescription")}
+    </p>
     <p>
       Official information:{" "}
       <a href="https://www.mom.gov.sg/employment-practices/salary" target="_blank">
@@ -287,7 +288,7 @@ export default function ResourcePage() {
       {t("resources.leaveDays")}
     </h3>
 
-    <p> Taking adequate rest is important for both your health and your safety at work. Work Permit holders are entitled to rest days under Singapore's employment regulations, and many workers are also entitled to annual leave depending on how long they have worked for their employer. If you are unwell, you may also be entitled to paid sick leave when certified by a registered doctor. If you are unsure whether your employer is providing the correct leave benefits, you can check the official Ministry of Manpower guidelines or seek advice from migrant worker support organisations.</p>
+    <p>{t("resources.leaveDaysDescription")}</p>
 
     <p>
       Official information:{" "}
@@ -301,7 +302,7 @@ export default function ResourcePage() {
     </h3>
 
    <p>
-    If you are injured while carrying out your work, you may be protected under Singapore's Work Injury Compensation Act (WICA). This scheme allows eligible employees to claim compensation for workplace injuries or occupational diseases without having to file a lawsuit. Report your injury as soon as possible, seek medical attention immediately, and keep all medical reports, receipts and hospital documents. If you are worried about losing your job or being sent home after reporting an injury, remember that several organisations can provide confidential advice and explain the options available to you before you make any decisions.
+    {t("resources.wicaDescription")}
    </p>
 
     <p>
@@ -329,7 +330,9 @@ export default function ResourcePage() {
       {t("resources.medicalInsurance")}
     </h3>
 
-    <p> Many migrant workers worry about the cost of seeking medical care or whether they are allowed to visit a doctor. Under Singapore's regulations, employers are required to purchase medical insurance for Work Permit holders and remain responsible for ensuring that workers receive necessary medical treatment for illnesses and injuries. If you are unsure about your medical coverage or have been discouraged from seeking treatment, you can refer to the Ministry of Manpower's official guidance or seek advice from organisations that support migrant workers.</p>
+    <p>
+      {t("resources.medicalInsuranceDescription")}
+    </p>
 
     <p>
       Official information:{" "}
@@ -352,21 +355,21 @@ export default function ResourcePage() {
     </h3>
 
     <p>
-      Construction and manual labour involve physical risks, and no worker should feel pressured to continue working when seriously injured. If you are involved in a workplace accident, seek medical attention as soon as possible and keep all medical reports, receipts and follow-up documents. If you believe unsafe working conditions, faulty equipment or inadequate safety measures contributed to your injury, you may wish to document what happened and seek advice before signing any documents or accepting compensation. Support organisations can help you understand your rights and available options.
+      {t("resources.workplaceInjuriesDescription")}
     </p>
 
     <h3 style={{ fontSize: "24px", marginTop: "20px", marginBottom: "8px", fontWeight: 700 }}>
       {t("resources.heatStress")}
     </h3>
 
-    <p>Construction workers often spend long hours outdoors, making heat stress and dehydration a serious health risk. Symptoms such as dizziness, headaches, muscle cramps, excessive sweating or fainting should never be ignored. Drink water regularly throughout the day, rest whenever possible and seek medical attention if symptoms become severe. If you believe your working conditions are placing your health at risk, support organisations can provide advice and direct you to appropriate services.</p>
+    <p>{t("resources.heatStressDescription")}</p>
 
     <h3 style={{ fontSize: "24px", marginTop: "20px", marginBottom: "8px", fontWeight: 700 }}>
       {t("resources.mentalHealth")}
     </h3>
 
     
-    <p>Living away from family, adapting to a new country and managing financial responsibilities can place significant emotional stress on migrant workers. Feelings of loneliness, anxiety, homesickness or exhaustion are common, and seeking help is a sign of strength rather than weakness. If work-related stress, isolation or personal difficulties are affecting your wellbeing, confidential counselling and community support services are available. You do not have to face these challenges alone.</p>
+    <p>{t("resources.mentalHealthDescription")}</p>
 
     <p>
       Support available through{" "}
@@ -387,7 +390,7 @@ export default function ResourcePage() {
     </h3>
 
     <p>
-      No one should have to worry about where their next meal will come from. If you are experiencing financial difficulties, recovering from an injury or temporarily unable to work, several community organisations and charities provide food assistance to migrant workers. Depending on your circumstances, support may include cooked meals, food vouchers or grocery assistance. If you are unsure whether you are eligible, do not hesitate to contact a support organisation for advice.
+      {t("resources.foodSupportDescription")}
     </p>
 
     <p>
@@ -401,7 +404,7 @@ export default function ResourcePage() {
     </h3>
 
     <p>
-      Adjusting to life in a new country can be challenging, particularly when you are far from family and friends. Many organisations organise recreational activities, sports events, festive celebrations and volunteer programmes that allow migrant workers to relax, meet new people and build friendships outside of work. Staying socially connected can improve both physical and mental wellbeing while helping you become more familiar with life in Singapore.
+      {t("resources.communityActivitiesDescription")}
     </p>
 
     <p>
@@ -415,7 +418,7 @@ export default function ResourcePage() {
     </h3>
 
     <p>
-      Many migrant workers choose to develop new skills during their time in Singapore. Community organisations regularly offer free or affordable English classes, digital literacy courses, financial literacy workshops and other educational programmes designed to improve everyday communication, workplace confidence and future career opportunities. Learning new skills can also make it easier to access services, understand your employment rights and stay connected with family back home.
+      {t("resources.learningDescription")}
     </p>
 
     <p>
