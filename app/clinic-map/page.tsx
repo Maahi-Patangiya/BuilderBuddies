@@ -326,12 +326,8 @@ function MapController({ center }: { center: {lat:number; lng:number} }) {
             boxShadow:"0 2px 6px rgba(0,0,0,0.06)"
           }}>
 
-            <p style={{
-              margin:"0 0 8px",
-              fontWeight:700,
-              fontSize:"13px"
-            }}>
-              📍 Measure distance from
+            <p style={{ margin: "0 0 8px 0", fontWeight: 700, fontSize: "13px", color: "#1a1a1a" }}>
+              Measure distance from:
             </p>
 
 
@@ -348,10 +344,12 @@ function MapController({ center }: { center: {lat:number; lng:number} }) {
                 style={{
                   ...primaryButton,
                   width:"100%",
-                  marginBottom:"8px"
+                  marginBottom:"8px",
+                  fontSize:"13px"
                 }}
+                className="clinic-input"
               >
-                📍 Use Current Location
+              Use Current Location
               </button>
             )}
 
@@ -363,6 +361,7 @@ function MapController({ center }: { center: {lat:number; lng:number} }) {
                   ...InputStyle,
                   marginBottom:"8px"
                 }}
+                color="#9CA3AF"
                 value={distanceOrigin?.label || ""}
                 onChange={(e)=>{
 
@@ -411,6 +410,7 @@ function MapController({ center }: { center: {lat:number; lng:number} }) {
 
               }}
               inputStyle={InputStyle}
+              className="clinic-input"
             />
 
 
